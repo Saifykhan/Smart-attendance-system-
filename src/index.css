@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+body { font-family: "Inter", sans-serif; overflow-x: hidden; }
+    
+    .view { display: none; }
+    .view.active { display: block; }
+    
+    /* Glassmorphism Utilities */
+    .glass-container { 
+        background-color: rgba(17, 24, 39, 0.8); 
+        backdrop-filter: blur(16px); 
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* --- ADMIN DASHBOARD STYLES (Fixed & Visible) --- */
+    .admin-sidebar {
+        background-color: rgba(17, 24, 39, 0.95);
+        backdrop-filter: blur(16px);
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        /* Default: Visible on Desktop */
+        transform: translateX(0); 
+        transition: transform 0.3s ease;
+        overflow-y: auto; 
+    }
+    
+    /* Hide on mobile by default */
+    @media(max-width: 768px) {
+        .admin-sidebar { transform: translateX(-100%); }
+        .admin-sidebar.show { transform: translateX(0); }
+    }
+
+    /* --- TEACHER DASHBOARD STYLES (RESTORED) --- */
+    #teacher-view { 
+        background: #151617; 
+        min-height: 100vh; 
+        color: #282b2f; 
+        font-family: 'Inter', Arial, sans-serif;
+    }
+    
+    /* Sidebar Layout - Visible by default on Desktop */
+    .t-sidebar {
+        position: fixed; left: 0; top: 0; bottom: 0; width: 240px; 
+        background: #fff; border-right: 1px solid #e0e3eb; 
+        padding: 20px 0; z-index: 1000; transition: transform 0.3s ease;
+        display: flex; flex-direction: column;
+        overflow-y: auto;
+        transform: translateX(0); 
+    }
+    /* Hide on mobile by default */
+    @media(max-width: 768px) {
+        .t-sidebar { transform: translateX(-100%); } 
+        .t-sidebar.show { transform: translateX(0); }
+    }
+    
+    .t-sidebar-header {
+        text-align: center; margin-bottom: 30px; font-size: 22px; 
+        font-weight: 700; color: #5284ff; letter-spacing: 1px; 
+        display: flex; justify-content: center; align-items: center; gap: 8px;
+    }
+    
+    .t-teacher-icon {
+        font-size: 24px; color: #5284ff; background: #e8f0fe; 
+        border-radius: 50%; padding: 7px;
+    }
+    
+    .t-sidebar ul { list-style: none; padding: 0; margin: 0; flex-grow: 1; }
+    .t-sidebar li {
+        margin: 5px 0; font-size: 15px; padding: 12px 24px; 
+        display: flex; align-items: center; cursor: pointer; 
+        transition: background 0.2s;
+        color: #555; font-weight: 500;
+    }
+    .t-sidebar li span { margin-right: 14px; font-size: 20px; width: 24px; text-align: center; }
+    .t-sidebar li.active, .t-sidebar li:hover { background: #f0f4ff; color: #5284ff; }
+    
+    /* Main Content */
+    .t-main { margin-left: 240px; padding: 36px; transition: margin-left 0.3s ease; padding-top: 40px; }
+    @media(max-width: 768px) {
+        .t-main { margin-left: 0; padding: 20px; padding-top: 70px; }
+    }
+    
+    /* Mobile Responsive Styles for Admin Main Content */
+    @media(max-width: 768px) {
+        .admin-main-content { margin-left: 0 !important; }
+    }
+
+    /* Menu Toggles */
+    #teacher-menu-toggle, #admin-menu-toggle {
+        position: fixed; top: 15px; left: 15px; font-size: 24px; cursor: pointer; 
+        z-index: 1100; color: #5284ff; background: white; padding: 8px 12px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        display: none; /* Hidden on Desktop */
+    }
+    #admin-menu-toggle { color: #fff; background: #1f2937; border: 1px solid #374151; }
+
+    @media(max-width: 768px) {
+        #teacher-menu-toggle, #admin-menu-toggle { display: block; } /* Show on Mobile */
+    }
+
+    .t-card-row { display: flex; gap: 28px; margin-bottom: 28px; flex-wrap: wrap; }
+    
+    /* Cards */
+    .t-card { 
+        background: #fff; border-radius: 22px; padding: 28px 24px; 
+        flex: 1; min-width: 300px; box-shadow: 0 4px 18px rgba(48,68,128,0.06); 
+    }
+    .t-card h2 { margin: 0 0 19px 0; font-size: 24px; font-weight: 700; color: #1f2937; }
+    
+    /* Class List */
+    .t-class-list ul { padding: 0; list-style: none; }
+    .t-class-list li { display: flex; align-items: center; margin: 20px 0; font-size: 18px; font-weight: 500; color: #333; }
+    .t-avatar { width: 45px; height: 45px; border-radius: 50%; background-size: cover; background-position: center; margin-right: 15px; }
+    .t-percent { margin-left: auto; font-weight: 600; font-size: 20px; color: #111; }
+    
+    /* Attendance Graph */
+    .t-attendance { min-width: 400px; }
+    .chart-container { position: relative; height: 220px; width: 100%; }
+
+    /* Avg Score Bars */
+    .t-avg-score .score-bars { display: flex; gap: 20px; justify-content: space-around; align-items: flex-end; height: 150px; }
+    .t-avg-score .score-bars div { display: flex; flex-direction: column; align-items: center; font-size: 14px; font-weight: 600; color: #555; }
+    .t-bar { display: block; width: 8px; border-radius: 4px; margin: 4px 0; font-size: 0; }
+    .t-negative { background: #f44e70; }
+    .t-positive { background: #5284ff; }
+    
+    /* Most Changed */
+    .t-most-changed ul { padding: 0; list-style: none; }
+    .t-most-changed li { font-size: 16px; margin: 15px 0; display: flex; align-items: center; font-weight: 500; }
+    .t-most-changed .down { color: #f44e70; margin-left: auto; font-weight: 700; }
+    .t-most-changed .up { color: #5284ff; margin-left: auto; font-weight: 700; }
+
+    /* Edit Subject Button Style */
+    .edit-subject-btn {
+        margin-left: auto; background: none; border: none; cursor: pointer; color: #5284ff; font-size: 14px;
+    }
+    .edit-subject-btn:hover { color: #3b82f6; }
+
+    /* Utilities */
+    #face-video { transform: scaleX(-1); }
+    .loader { border: 3px solid #f3f3f3; border-top: 3px solid #3498db; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    
+    .scan-line {
+        position: absolute; width: 100%; height: 2px; background: cyan;
+        animation: scanline 2s linear infinite; box-shadow: 0 0 4px cyan;
+    }
+    @keyframes scanline { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
+    
+    .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
